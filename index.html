@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Karina 💗</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* VIDEO DE FONDO */
+.video-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: brightness(0.6);
+}
+
+/* VIBRACIÓN EN EL CORO */
+.video-pulse {
+  animation: pulseBg 1.2s ease-in-out infinite;
+}
+@keyframes pulseBg {
+  0% { transform: scale(1); filter: brightness(0.65); }
+  50% { transform: scale(1.01); filter: brightness(0.85); }
+  100% { transform: scale(1); filter: brightness(0.65); }
+}
+
+/* TARJETA */
+.card {
+  background: rgba(255,255,255,0.96);
+  padding: 30px;
+  border-radius: 30px;
+  text-align: center;
+  max-width: 420px;
+  margin: 6vh auto;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  animation: pop 1s ease;
+  z-index: 2;
+}
+@keyframes pop {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+h1 { color: #ff4d88; }
+p { color: #444; font-size: 17px; }
+
+/* IMAGEN */
+.taylor-img {
+  width: 100%;
+  border-radius: 20px;
+  margin: 15px 0;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* BOTÓN */
+button {
+  margin-top: 20px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 30px;
+  background: #ff4d88;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  animation: tease 2.2s ease-in-out infinite;
+}
+@keyframes tease {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-6px); }
+  100% { transform: translateX(0); }
+}
+button:hover { animation: shake 0.3s infinite; }
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-6px); }
+  100% { transform: translateX(0); }
+}
+
+/* CORAZONES */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  animation: float 6s linear infinite;
+  opacity: 0.85;
+  z-index: 1;
+}
+@keyframes float {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* LOVER COLOR */
+.lover-word {
+  background: linear-gradient(90deg, #f7b7d2, #d6c7ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+.lover-active {
+  animation: loverGlow 1.8s ease-in-out infinite alternate;
+}
+@keyframes loverGlow {
+  from { text-shadow: 0 0 6px #f7b7d2; }
+  to { text-shadow: 0 0 14px #f7b7d2, 0 0 28px #d6c7ff, 0 0 40px #ffd6e8; }
+}
+
+/* MENSAJE FINAL */
+.final-msg {
+  display: none;
+  margin-top: 20px;
+  font-size: 19px;
+  color: #ff4d88;
+}
+.typewriter {
+  font-size: 22px;
+  margin-top: 10px;
+  color: #d63384;
+}
+</style>
+</head>
+<body>
+
+<video id="bgVideo" class="video-bg" muted loop playsinline>
+  <source src="lover.mp4" type="video/mp4">
+</video>
+
+<div class="card">
+  <h1>Para Karina 🤍</h1>
+  <img src="taylor1.jpg" class="taylor-img">
+  <p>Dicen que <strong class="lover-word">Lover</strong> es elegir a alguien todos los días… 🦋</p>
+  <p>y yo siempre te elegiría a ti. 💐</p>
+  <p style="color:#ff4d88; font-size:19px;">¿Escuchamos lover juntos? ✨</p>
+  <button onclick="playLover()">Reproducir Lover 💗</button>
+
+  <audio id="song">
+    <source src="lover.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="final-msg" id="finalMsg">
+    <div class="typewriter" id="typeText"></div>
+  </div>
+</div>
+
+<script>
+const loverColors = ["#f7b7d2", "#d6c7ff", "#ffd6e8"];
+
+// CORAZONES A LOS LADOS
+function spawnHeart() {
+  const card = document.querySelector(".card");
+  const cardRect = card.getBoundingClientRect();
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "♥";
+  heart.style.fontSize = (14 + Math.random() * 22) + "px";
+  heart.style.color = loverColors[Math.floor(Math.random() * loverColors.length)];
+
+  // IZQUIERDA O DERECHA DEL CUADRITO
+  let leftPos = Math.random() < 0.5
+    ? Math.random() * (cardRect.left - 40)
+    : cardRect.right + Math.random() * (window.innerWidth - cardRect.right - 40);
+  heart.style.left = leftPos + "px";
+  heart.style.bottom = "-30px";
+
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+
+let heartsInterval;
+function startHearts() { heartsInterval = setInterval(spawnHeart, 300); }
+function stopHearts() { clearInterval(heartsInterval); }
+
+function typeText(text, el) {
+  let i = 0;
+  el.textContent = "";
+  const interval = setInterval(() => {
+    el.textContent += text.charAt(i);
+    i++;
+    if (i >= text.length) clearInterval(interval);
+  }, 90);
+}
+
+function playLover() {
+  const video = document.getElementById("bgVideo");
+  const song = document.getElementById("song");
+  const loverWord = document.querySelector(".lover-word");
+  const finalMsg = document.getElementById("finalMsg");
+  const typeEl = document.getElementById("typeText");
+
+  video.currentTime = 0;
+  song.currentTime = 0;
+  finalMsg.style.display = "none";
+  typeEl.textContent = "";
+
+  video.play();
+  song.play();
+  loverWord.classList.add("lover-active");
+
+  startHearts();
+
+  song.ontimeupdate = () => {
+    // CORO: 2:06 a 3:58
+    if (song.currentTime > 126 && song.currentTime < 238) {
+      video.classList.add("video-pulse");
+      for(let i=0;i<15;i++) spawnHeart(); // muchos corazones
+    } else {
+      video.classList.remove("video-pulse");
+    }
+
+    // MENSAJE FINAL SOLO ÚLTIMOS 6 SEGUNDOS
+    if (song.duration - song.currentTime <= 6 && finalMsg.style.display === "none") {
+      finalMsg.style.display = "block";
+      typeText("Karina… si puedo ir a donde tú vayas, ahí quiero quedarme contigo. 🤍", typeEl);
+      stopHearts();
+    }
+  };
+}
+</script>
+
+</body>
+</html>
